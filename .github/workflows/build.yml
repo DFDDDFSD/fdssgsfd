@@ -1,0 +1,54 @@
+name: Build all Vanilika plugins
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build every plugin
+        run: |
+          mkdir -p out
+          failed=""
+          for dir in Vanilika*/; do
+            dir="${dir%/}"
+            [ -f "$dir/pom.xml" ] || continue
+            echo "::group::$dir"
+            if (cd "$dir" && mvn -B -q clean package); then
+              for jar in "$dir"/target/*.jar; do
+                case "$(basename "$jar")" in
+                  original-*) ;;
+                  *) cp "$jar" out/ ;;
+                esac
+              done
+            else
+              echo "::error::Не собрался плагин $dir"
+              failed="$failed $dir"
+            fi
+            echo "::endgroup::"
+          done
+          ls -la out
+          if [ -n "$failed" ]; then
+            echo "Не собрались:$failed"
+            exit 1
+          fi
+
+      - name: Upload all jars
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vanilika-plugins
+          path: out/*.jar
+          if-no-files-found: error
