@@ -1,0 +1,17 @@
+name: VanilikaLag
+version: '1.0.0'
+main: ru.vanilika.lag.VanilikaLag
+api-version: '1.21'
+description: 'Vanilika Lag - лимит мобов в чанке, меньше спавна, очистка предметов, авто-режим при лагах'
+commands:
+  lag:
+    description: Состояние сервера и очистка
+    usage: /lag [chunks|clear|mobs|reload]
+    aliases: [vlag, tps, perf]
+permissions:
+  vanilikalag.use:
+    description: Смотреть TPS (/lag)
+    default: true
+  vanilikalag.admin:
+    description: Очистка, список тяжёлых чанков, reload
+    default: op

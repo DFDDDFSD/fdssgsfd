@@ -1,0 +1,16 @@
+name: VanilikaCore
+version: '1.0.0'
+main: ru.vanilika.core.VanilikaCore
+api-version: '1.21'
+description: Очистка, защита вещей после смерти и оптимизация сервера Vanilika
+commands:
+  vanilresi:
+    description: Вернуться к своему сундуку смерти
+    usage: /vanilresi [номер]
+  vanilika:
+    description: Состояние сервера Vanilika
+    usage: /vanilika [status|clear|reload]
+permissions:
+  vanilika.admin:
+    description: Ручная очистка и перезагрузка настроек
+    default: op

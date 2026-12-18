@@ -1,0 +1,76 @@
+# ===== VanilikaLag: меньше лагов =====
+# Мобы: лимит на чанк, меньше спавна, чистка лишнего. Предметы: авто-очистка с предупреждением.
+# Игрокам ничего не ломается: именные, прирученные, на поводке и подобранные мобы не удаляются.
+
+# --- Лимит мобов в одном чанке (16x16 блоков) ---
+chunk-limits:
+  # ГЛАВНЫЙ ЛИМИТ: сколько существ всего может быть в одном чанке (все мобы вместе). 0 - выключить.
+  total: 4
+  # Эти существа в общий счёт НЕ входят (и не блокируются): стойки для брони, жители и т.п.
+  exclude: [ARMOR_STAND, VILLAGER, WANDERING_TRADER, IRON_GOLEM, SNOW_GOLEM, ALLAY, FROG, TADPOLE]
+  # Лимиты по видам (меньше общего лимита не нужны, но можно ограничить сильнее)
+  monster: 4        # враждебные (зомби, скелеты, криперы...)
+  animal: 10        # коровы, овцы, свиньи, куры... (только естественный спавн)
+  water: 6          # рыбы, кальмары, дельфины
+  ambient: 2        # летучие мыши
+  axolotl: 4
+  # Причины спавна, на которые действует лимит (разведение животных - отдельно ниже)
+  reasons: [NATURAL, CHUNK_GEN, SPAWNER, EGG, BREEDING, REINFORCEMENTS, PATROL, NETHER_PORTAL, JOCKEY, MOUNT, VILLAGE_INVASION, RAID, LIGHTNING, SILVERFISH_BLOCK]
+
+# --- Реже спавн ---
+spawn:
+  # Шанс, что естественный спавн враждебного моба вообще пройдёт (1.0 = как обычно)
+  monster-chance: 0.6
+  animal-chance: 0.8
+  # Системные лимиты мира и интервалы (как spawn-limits и ticks-per в Bukkit/Paper). 0 - не менять.
+  world-limits:
+    monster: 40
+    animal: 8
+    water-animal: 4
+    water-ambient: 6
+    ambient: 2
+  ticks-per-spawn:
+    monster: 400      # по умолчанию 1: чем больше число, тем реже спавн
+    animal: 600
+
+# --- Разведение (фермы) ---
+breeding:
+  max-animals-per-chunk: 24   # (работает, если общий лимит выключен) дальше животные не размножаются
+
+# --- Чистка лишних мобов (раз в interval-seconds) ---
+cleanup:
+  enabled: true
+  interval-seconds: 60
+  # Удалять и лишних мобов сверх общего лимита (только не именных, не прирученных, не на поводке).
+  # Выключено, чтобы не убить животных на фермах. Включите, если нужен жёсткий лимит.
+  enforce-total: false
+  # Удалять врагов, если их в чанке больше лимита в столько раз. 2.0 = больше 8 при лимите 4
+  monster-factor: 2.0
+
+# --- Предметы на земле ---
+items:
+  enabled: true
+  interval-minutes: 5
+  warn-seconds: [30, 10, 5]
+  min-age-seconds: 15           # свежевыпавшее не трогаем
+  keep: ["NETHERITE_*", "DIAMOND*", "ELYTRA", "TOTEM_OF_UNDYING", "*SHULKER_BOX", "ENCHANTED_GOLDEN_APPLE", "NETHER_STAR", "BEACON", "TRIDENT", "MACE", "HEAVY_CORE"]
+  keep-enchanted: true
+  keep-named: true
+
+# --- Автоматический режим при лагах ---
+emergency:
+  enabled: true
+  tps-below: 16.0               # включить
+  tps-above: 18.5               # выключить
+  # В режиме лагов лимиты умножаются на factor, а шанс спавна на chance-factor
+  limit-factor: 0.5
+  chance-factor: 0.4
+  notify-staff: true
+
+messages:
+  prefix: "<gradient:#ffd86f:#ff7eb3><bold>Lag</bold></gradient> <dark_gray>»</dark_gray> "
+  items-warn: "<gray>Предметы на земле будут удалены через <yellow>{seconds}</yellow> сек. Подберите нужное!"
+  items-done: "<gray>Очистка: удалено предметов — <yellow>{count}</yellow>."
+  breed-limit: "<red>В этом чанке слишком много животных, размножение остановлено."
+  emergency-on: "<red>Сервер тормозит (TPS {tps}): включён усиленный режим, мобов станет меньше."
+  emergency-off: "<green>Сервер в норме (TPS {tps}): режим лагов выключен."

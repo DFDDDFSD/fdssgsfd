@@ -1,0 +1,40 @@
+# ===== VanilikaCore =====
+# После изменений: /vanilika reload
+
+cleaner:
+  interval-seconds: 300          # очистка раз в 5 минут
+  warnings: [300, 120, 30, 15]   # за сколько секунд предупреждать
+  keep-materials: []             # что НЕ удалять, например [NETHER_STAR, ELYTRA]
+
+graves:
+  lifetime-seconds: 300          # сколько живёт сундук смерти
+  teleport-protection-seconds: 7 # неуязвимость после /vanilresi (0 = выключить)
+  teleport-cooldown-seconds: 10
+
+mob-limit:
+  enabled: true
+  per-chunk-same-type: 20        # максимум мобов одного вида в чанке
+  per-chunk-total: 50            # максимум мобов в чанке всего
+
+redstone-limit:
+  enabled: true
+  max-updates-per-chunk-per-second: 600  # выше этого схема в чанке глушится
+
+tnt-limit:
+  enabled: true
+  max-primed-per-second: 80
+
+arrow-cleanup:
+  enabled: true
+  stuck-seconds: 60              # сколько лежит воткнувшаяся стрела
+
+adaptive-distance:
+  enabled: true
+  high-mspt: 45                  # тяжело: уменьшаем дальность
+  low-mspt: 30                   # легко: возвращаем
+  min-view-distance: 5
+  min-simulation-distance: 4
+
+branding:
+  tab-list: true
+  join-message: true

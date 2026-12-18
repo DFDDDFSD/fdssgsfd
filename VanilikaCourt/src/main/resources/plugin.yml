@@ -1,0 +1,15 @@
+name: VanilikaCourt
+version: '1.0.0'
+main: ru.vanilika.court.VanilikaCourt
+api-version: '1.21'
+description: 'Vanilika Court - суд по ссорам в чате: разбор переписки и рекомендация, сам никого не наказывает'
+softdepend: [VanilikaCrowd, VanilikaRanks]
+commands:
+  court:
+    description: Суд над ссорой двух игроков
+    usage: /court <ник1> <ник2> | /court reload
+    aliases: [суд]
+permissions:
+  vanilikacourt.judge:
+    description: Вызывать суд и видеть команды наказаний в решении
+    default: op

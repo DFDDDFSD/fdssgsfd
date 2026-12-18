@@ -1,0 +1,73 @@
+# Vanilika Crowd: виртуальные игроки с готовыми фразами (без нейросети, без подписок)
+enabled: true
+
+# Сколько виртуальных игроков одновременно онлайн
+min-bots: 3
+max-bots: 8
+
+# Работать, только если настоящих игроков онлайн не меньше стольких (при 0 они уходят)
+min-real-players: 1
+
+# Шанс ответить на чужое сообщение в чате (0.0-1.0)
+reply-chance: 0.45
+# Шанс ответить, если к виртуальному игроку обратились по нику
+addressed-reply-chance: 0.9
+
+# Как часто они пишут сами (секунды, случайно между min и max)
+idle-chat-seconds:
+  min: 90
+  max: 300
+
+# Сколько минут они сидят на сервере до выхода
+stay-minutes:
+  min: 10
+  max: 70
+
+# Писать «зашёл на сервер» / «вышел с сервера» как у настоящих игроков
+join-messages: true
+
+# Иногда здороваться с новичками
+greet-newcomers: true
+
+# Ники (обычные, не «робот222»). Можно менять и добавлять свои.
+names:
+  - Dimka_Kuz
+  - Tyoma_Krut
+  - Vanya_Pro
+  - Sasha_Miner
+  - LisaCraft
+  - Nastya_Play
+  - Maks_Gold
+  - Egor_Build
+  - Katyusha
+  - DanyaBoss
+  - Zhenya_Cat
+  - Ilya_Mine
+  - KotikSun
+  - Vlad_Redstone
+  - Mashka_Cake
+  - Roma_Pixel
+  - Nikita_Wolf
+  - Sonya_Bee
+  - Artur_Lord
+  - Polina_Sky
+  - Yarik_TNT
+  - Diana_Moon
+  - Lyosha_Farm
+  - Alinka_Pink
+  - Kolyan_Steve
+  - Misha_Boom
+  - Veronika_Mc
+  - Timur_Ghost
+  - Anya_Craft
+  - Kostya_Iron
+  - Mila_Star
+  - Dasha_Wheat
+  - Fedya_Cow
+  - Ruslan_Pick
+  - Oleg_Zombie
+  - Ksyusha
+  - Bogdan_Run
+  - Varya_Apple
+  - Stas_Diamond
+  - Ira_Cherry

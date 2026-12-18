@@ -1,0 +1,14 @@
+name: VanilikaCrowd
+version: '1.0.0'
+main: ru.vanilika.crowd.VanilikaCrowd
+api-version: '1.21'
+description: Виртуальные игроки Vanilika с готовыми фразами
+softdepend: [ProtocolLib]
+commands:
+  crowd:
+    description: Управление виртуальными игроками
+    usage: /crowd <list|on|off|reload>
+permissions:
+  vanilikacrowd.admin:
+    description: Команды /crowd
+    default: op

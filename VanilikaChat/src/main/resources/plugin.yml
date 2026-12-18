@@ -1,0 +1,38 @@
+name: VanilikaChat
+version: '1.0.0'
+main: ru.vanilika.chat.VanilikaChat
+api-version: '1.21'
+description: 'Vanilika Chat - обычный чат слышен в радиусе, сообщение с ! слышат все'
+softdepend: [VanilikaRanks]
+commands:
+  g:
+    description: Написать всем игрокам (то же, что ! в начале сообщения)
+    usage: /g <сообщение>
+    aliases: [global, all]
+  msg:
+    description: Личное сообщение игроку
+    usage: /msg <ник> <сообщение>
+    aliases: [message, tell, w, whisper, m, pm]
+  r:
+    description: Ответить на последнее личное сообщение
+    usage: /r <сообщение>
+    aliases: [reply]
+  vchat:
+    description: Управление чатом
+    usage: /vchat reload
+permissions:
+  vanilikachat.msg:
+    description: Личные сообщения
+    default: true
+  vanilikachat.global:
+    description: Писать всем через !
+    default: true
+  vanilikachat.bypass:
+    description: Без паузы между глобальными сообщениями
+    default: op
+  vanilikachat.spy:
+    description: Видеть весь локальный чат (метка SPY)
+    default: op
+  vanilikachat.admin:
+    description: /vchat reload
+    default: op

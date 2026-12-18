@@ -1,0 +1,37 @@
+# ===== VanilikaChat =====
+# Обычное сообщение слышат игроки рядом (в одном мире, в радиусе radius блоков).
+# Сообщение, которое начинается с "!", слышат все игроки сервера.
+
+radius: 150
+
+# Символ для сообщений всем
+global-prefix: "!"
+
+# Метка перед глобальным сообщением (MiniMessage). Пусто - без метки.
+global-tag: "<gold>[ɢ]</gold> "
+
+# Метка для тех, кто следит за чатом (право vanilikachat.spy) и видит сообщения издалека
+spy-tag: "<dark_gray>[ꜱᴘʏ]</dark_gray> "
+
+# Пауза между сообщениями "!" в секундах (защита от спама), 0 - без паузы
+global-cooldown-seconds: 8
+
+# Если рядом никого нет, подсказать игроку (только когда есть кому писать на сервере)
+nobody-hint: true
+
+messages:
+  no-player: "<red>Игрок не в сети."
+  msg-usage: "<gray>Использование: <yellow>/msg <ник> <сообщение>"
+  nobody-reply: "<red>Вам некому отвечать."
+  self: "<red>Нельзя писать самому себе."
+  nobody: "<gray>Вас никто не слышит рядом. Напишите <yellow>!</yellow> перед сообщением, чтобы услышали все."
+  cooldown: "<red>Сообщения всем можно писать раз в {seconds} сек. Подождите немного."
+  empty-global: "<gray>Напишите текст после <yellow>!</yellow>, например: <yellow>!Привет всем</yellow>"
+  no-permission: "<red>У вас нет права писать всем."
+
+# Личные сообщения (/msg, /r). Формат - MiniMessage.
+private:
+  to: "<dark_gray>[<gray>Вы</gray> → <white>{name}</white>]</dark_gray> <gray>{text}"
+  from: "<dark_gray>[<white>{name}</white> → <gray>Вам</gray>]</dark_gray> <gray>{text}"
+  spy: "<dark_gray>[ꜱᴘʏ {from} → {to}]</dark_gray> <gray>{text}"
+  sound: true
